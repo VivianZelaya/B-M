@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Convertidor Universal BIM{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+  <header class="navbar">
+    <div class="brand">Convertidor Universal BIM</div>
+   <nav>
+  <a href="{{ url_for('index') }}">Inicio</a>
+  <a href="{{ url_for('convertidor') }}">Convertidor</a>
+  <a href="{{ url_for('suscripcion') }}">Suscripción</a>
+  <a href="{{ url_for('quienes') }}">¿Quiénes Somos?</a>
+
+  {% if current_user %}
+    <span class="user-dropdown">
+      <select onchange="if (this.value) window.location.href=this.value">
+        <option value="">{{ current_user.username }}</option>
+        <option value="{{ url_for('perfil') }}">Perfil</option>
+        <option value="{{ url_for('logout') }}">Cerrar sesión</option>
+      </select>
+    </span>
+  {% else %}
+    <a href="{{ url_for('login') }}">Login</a>
+  {% endif %}
+</nav>
+
+
+  </header>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer">
+    © 2025 <strong>Convertidor Universal BIM</strong> | Hecho con 💚 por Vivian, Yenifer y Walter
+  </footer>
+  <script>
+    function handleUserOption(value) {
+      if (value === "perfil") {
+        window.location.href = "{{ url_for('perfil') }}";
+      } else if (value === "logout") {
+        window.location.href = "{{ url_for('logout') }}";
+      }
+    }
+  </script>
+</body>
+
+</html>
